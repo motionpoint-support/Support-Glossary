@@ -115,7 +115,7 @@ const TR = {
   invites: ['Call-invites-guidelines', 'Call invites'], shift: ['Email-Shift-Guidelines', 'Email shift'], sfout: ['sf-emergency-notification-training', 'Salesforce outage'],
   recon: ['Billing-Reconciliation-for-Invoices', 'Invoice reconciliation'], pdr: ['PDR-guidelines', 'PDR'], map: ['MAP-procedure', 'MAP calls'], oncall: ['On-Call-Procedure', 'On-call'],
   directive: ['Directive-tags', 'Directive tags'], scope: ['Project-Scope', 'Project Scope'], live: ['Live-edit-guidelines', 'Live Edit'], mm: ['Memory-Manager', 'Memory Manager'],
-  appa: ['AppA-update-guidelines', 'App A'], api: ['API-Guidelines', 'API jobs'], uat: ['UAT-cases', 'UAT cases']
+  appa: ['AppA-update-guidelines', 'App A'], api: ['API-Guidelines', 'API jobs'], uat: ['UAT-cases', 'UAT cases'], ssl: ['SSL-certificate-cases', 'SSL certificates']
 };
 const G = [
  // Teams & roles
@@ -127,7 +127,7 @@ const G = [
  ['TAM', 'Translation Account Manager', 'team', 'Owns translation content and quality: assigning linguists, the translation queue, Offline document translation, Spikes and per-word cost approvals, and turnaround. Text inside an image also goes to the TAM. Offline cases go to the dedicated Offline TAM.', ['transl', 'offline', 'spike', 'misalign']],
  ['PE', 'Platform Engineering (Platform Engineer)', 'team', 'Technical and platform work on the live translated site. Always name the PE queue: PE - Translation (activation: translated but not showing), PE - Misalignment (display or CSS issues), PE - Functionality (broken pages, checkout, login) or PE - Other (general tech and configuration).', ['misalign', 'charles', 'outage', 'api', 'appa']],
  ['QA', 'Quality Assurance', 'team', 'Tests the translated sites. QA sends Support Automation cases for origin-site defects and customer-action cases, and adds or removes crawl patterns for scope changes.', ['qa', 'appa']],
- ['App Admin', 'Application Administration', 'team', 'The team that administers MotionPoint&rsquo;s applications. Cases about application access or setup may route here.', []],
+ ['App Admin', 'Application Administration', 'team', 'The team that administers MotionPoint&rsquo;s applications, and owns SSL certificates and the Let&rsquo;s Encrypt automation. SSL cases go to the App Admin queue; their Teams channel is mp_it_app-admin &rsaquo; General. Certificate questions from a CXM or PM go to the head of App Admin.', ['ssl']],
  ['AE', 'Account Executive', 'team', 'The salesperson for an account. Can request scope changes or new work on the customer&rsquo;s behalf.', ['appa']],
  ['Compass', 'MotionPoint IT team', 'team', 'MotionPoint&rsquo;s own IT team. Contact Compass for MotionPoint tools, access and software they installed: Salesforce, ControlCenter, AWS VPN, Teams, Outlook. Email first; no reply in 15 minutes on an urgent issue, call.', ['tech']],
  ['POC', 'Point of Contact', 'team', 'The person to contact for something. Customers have POCs (for example, Emergency POCs in a BE&rsquo;s Related Contacts), and staffing partners have an IT POC.', ['accts', 'tech', 'outage']],
@@ -174,7 +174,13 @@ const G = [
  ['IC', 'Initial Conversion', 'tech', 'The first translation of a customer&rsquo;s website: its existing content is converted into the target language. For example, an MPD email note can say &ldquo;MTPE during the IC&rdquo;: machine translation, reviewed and edited by human linguists.', ['uat']],
  ['Brand Adaptive', 'Brand-adapted machine translation', 'tech', 'Machine translation adapted to the customer&rsquo;s brand voice, terminology and writing style. Often used once a site is in maintenance, for new and updated content, after the IC.', ['uat']],
  ['CSS', 'Cascading Style Sheets', 'tech', 'The code that controls how a page looks. Many misalignment issues are CSS issues.', ['misalign']],
- ['SSL / CSR', 'Secure Sockets Layer / Certificate Signing Request', 'tech', 'Security certificates for a site&rsquo;s domains. For a certificate request, confirm you have both the certificate file and the passphrase.', []],
+ ['SSL certificate', 'Secure Sockets Layer certificate', 'tech', 'What gives a site the padlock and HTTPS. Translated sites on the customer&rsquo;s own subdomains need one, managed by their CDN or by MotionPoint; without it, visitors see a security warning. By default we use our own *.convertlanguage.com certificate.', ['ssl', 'cdn']],
+ ['CSR', 'Certificate Signing Request', 'tech', 'The file a customer needs to buy a certificate. Support gathers the details (Type, CN, O, OU, L, ST, C, SANs) and sends the case to the App Admin queue; App Admin creates the CSR.', ['ssl']],
+ ['CER / CRT', 'Certificate file formats', 'tech', 'The formats we accept when the customer bought the certificate using our CSR. Key length 2048 or greater; attach it to the MP+ case.', ['ssl']],
+ ['PFX', 'Certificate file with a password', 'tech', 'The format we need when the customer made the CSR on their own server. The password comes separately and is never added to the case: copy and paste it into the App Admin chat in Teams.', ['ssl']],
+ ['SAN', 'Subject Alternative Name certificate', 'tech', 'One certificate covering a list of hostnames, even across domains. The best practice for translated sites, since one convertlanguage address can carry only one certificate.', ['ssl']],
+ ['Wildcard', 'Wildcard certificate', 'tech', 'One certificate covering all subdomains of one domain, like *.abc.com.', ['ssl']],
+ ['Let&rsquo;s Encrypt', 'The automated certificate', 'tech', 'Free certificates App Admin renews automatically, about every 60 days, with no customer action. Most customers are on it now; App Admin tells us who. For the rest, the CSR / CER / PFX process stays the same.', ['ssl']],
  ['URL', 'Uniform Resource Locator', 'tech', 'A web address. Include the exact URL in every hand-off.', ['transl', 'misalign']],
  ['HTML / JSON', 'Web page code / data format', 'tech', 'HTML is the code of a web page. JSON is a data format; content loaded from JSON may not queue the usual way.', ['charles']],
  // Processes & metrics
